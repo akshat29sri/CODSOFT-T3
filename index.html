@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="panel form-panel" aria-labelledby="form-title">
+            <div class="section-heading">
+                <p class="eyebrow">CodSoft Task 3</p>
+                <h1 id="form-title">Student Management System</h1>
+            </div>
+
+            <form id="studentForm" novalidate>
+                <input type="hidden" id="editingRollNumber">
+
+                <label for="name">Student Name</label>
+                <input type="text" id="name" placeholder="Enter full name" autocomplete="name">
+                <small class="error" id="nameError"></small>
+
+                <label for="rollNumber">Roll Number</label>
+                <input type="text" id="rollNumber" placeholder="Example: 101">
+                <small class="error" id="rollNumberError"></small>
+
+                <label for="grade">Grade</label>
+                <select id="grade">
+                    <option value="">Select grade</option>
+                    <option value="A+">A+</option>
+                    <option value="A">A</option>
+                    <option value="B+">B+</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                    <option value="F">F</option>
+                </select>
+                <small class="error" id="gradeError"></small>
+
+                <label for="course">Course</label>
+                <input type="text" id="course" placeholder="Example: Computer Science">
+                <small class="error" id="courseError"></small>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="student@example.com" autocomplete="email">
+                <small class="error" id="emailError"></small>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="10-digit number" maxlength="10">
+                <small class="error" id="phoneError"></small>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitButton">Add Student</button>
+                    <button type="button" class="secondary-button" id="resetButton">Clear</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel list-panel" aria-labelledby="list-title">
+            <div class="toolbar">
+                <div>
+                    <p class="eyebrow">Records</p>
+                    <h2 id="list-title">All Students</h2>
+                </div>
+                <div class="counter" id="studentCount">0 students</div>
+            </div>
+
+            <div class="search-row">
+                <input type="search" id="searchInput" placeholder="Search by name, roll number, course, or grade">
+                <button type="button" class="secondary-button" id="clearSearchButton">Clear Search</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Roll No.</th>
+                            <th>Grade</th>
+                            <th>Course</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody"></tbody>
+                </table>
+                <div class="empty-state" id="emptyState">
+                    <span>ST</span>
+                    <p>No students found.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
